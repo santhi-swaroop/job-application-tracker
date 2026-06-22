@@ -1,6 +1,6 @@
 # Job Application Tracker API
 
-A production-ready REST API built with **Spring Boot 3**, **MySQL**, and **Redis** to track job applications through the entire hiring pipeline.
+A REST API built with **Spring Boot 4.1.0**, **MySQL**, and **Redis** to track job applications through the entire hiring pipeline.
 
 ## Architecture
 
@@ -32,12 +32,13 @@ Client → REST API (Spring Boot)
 
 | Layer | Technology |
 |---|---|
-| Framework | Spring Boot 3.1, Spring MVC |
+| Framework | Spring Boot 4.1.0, Spring MVC |
+| Language | Java 17 |
 | Database | MySQL 8 + Spring Data JPA |
 | Cache | Redis 7 (Spring Cache abstraction) |
 | Auth | (extendable — JWT ready) |
-| Docs | SpringDoc OpenAPI / Swagger UI |
-| Build | Maven |
+| Docs | SpringDoc OpenAPI 3.0.3 / Swagger UI |
+| Build | Maven Wrapper (Apache Maven 3.9.16) |
 | Container | Docker, Docker Compose |
 
 ## Running Locally
@@ -46,7 +47,7 @@ Client → REST API (Spring Boot)
 ```bash
 git clone https://github.com/santhi-swaroop/job-application-tracker.git
 cd job-application-tracker
-docker-compose up --build
+docker compose up --build
 ```
 App runs at: `http://localhost:8080`  
 Swagger UI: `http://localhost:8080/swagger-ui.html`
@@ -56,9 +57,17 @@ Prerequisites: Java 17, MySQL 8, Redis 7
 
 ```bash
 # Start MySQL and Redis locally, then:
-mvn clean install
-mvn spring-boot:run
+./mvnw clean install
+./mvnw spring-boot:run
 ```
+
+### Running Tests
+
+```bash
+./mvnw test
+```
+
+Tests use an **H2 in-memory database** from `src/test/resources/application.yaml`, so they do not require local MySQL or Redis.
 
 ## API Endpoints
 
